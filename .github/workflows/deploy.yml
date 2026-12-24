@@ -1,7 +1,6 @@
-name: Lore Site
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+name: Build Lore Site
+on: { push: { branches: [main] }, workflow_dispatch: {} }
 permissions: { contents: read, pages: write, id-token: write }
-
+jobs:
+  site: { runs-on: ubuntu-latest, steps: [{ uses: actions/checkout@v7, with: { fetch-depth: 0 } }, { uses: quartz-community/action@v1, with: { directory: . } }] }
+  publish: { needs: site, runs-on: ubuntu-latest, environment: { name: github-pages, url: "${{ steps.pub.outputs.page_url }}" }, steps: [{ id: pub, uses: actions/deploy-pages@v5 }] }
